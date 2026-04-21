@@ -1,0 +1,58 @@
+******************************************************************************************
+LIM MCMC Ecosystème Baie de Seine Diet Ecopath
+## Parametres
+! Biomasses [gC/m2]
+FBFBiomass 	= 3.19
+BIVBiomass 	= 19.53
+ZOOBiomass 	= 1.72
+BACBiomass 	= 0.75
+PHYBiomass	= 3.24
+DETBiomass 	= 19.00
+## END PARAMETERS
+
+## COMPARTMENTS
+ FBF 	= FBFBiomass
+ BIV 	= BIVBiomass 
+ ZOO 	= ZOOBiomass
+ BAC 	= BACBiomass
+ PHY 	= PHYBiomass
+ DET 	= DETBiomass
+## END COMPARTMENTS
+
+## EXTERNALS
+ FIX 			
+ RES
+ LOS
+ IMP
+## END EXTERNALS
+
+## FLOWS 
+ FIX -> PHY
+ IMP -> FBF
+ DET -> BIV
+ DET -> ZOO
+ DET -> BAC
+ PHY -> RES
+ PHY -> DET
+ PHY -> BIV
+ PHY -> ZOO
+ PHY -> BAC
+ PHY -> LOS
+ BAC -> RES
+ BAC -> DET
+ BAC -> LOS
+ ZOO -> RES
+ ZOO -> DET
+ ZOO -> FBF
+ ZOO -> BIV
+ ZOO -> ZOO
+ ZOO -> LOS
+ BIV -> RES
+ BIV -> DET
+ BIV -> FBF
+ BIV -> LOS
+ FBF -> RES 
+ FBF -> DET
+ FBF -> FBF
+ FBF -> LOS 
+## End FLOWS
